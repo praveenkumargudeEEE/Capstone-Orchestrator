@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0f172a" />
+    <title>Thiranex Capstone — Internship Portfolio</title>
+    <meta name="description" content="Thiranex Internship Capstone: Integrated SPA featuring a portfolio, to-do manager, and live weather dashboard." />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:title" content="Thiranex Capstone SPA" />
+    <meta property="og:description" content="Integrated SPA — Portfolio · To-Do · Weather Dashboard" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+
+    <header class="site-header" role="banner">
+      <nav class="nav-container" aria-label="Main navigation">
+        <a href="#home" class="nav-brand" aria-label="Thiranex Capstone home">
+          <span class="brand-icon" aria-hidden="true">⬡</span>
+          <span class="brand-text">Thiranex<span class="brand-accent">Capstone</span></span>
+        </a>
+        <ul class="nav-tabs" role="tablist">
+          <li role="none">
+            <a href="#home" class="nav-tab" role="tab" aria-selected="true" id="tab-home" aria-controls="panel-home">
+              <span class="tab-icon" aria-hidden="true">◈</span>
+              <span>Portfolio</span>
+            </a>
+          </li>
+          <li role="none">
+            <a href="#todo" class="nav-tab" role="tab" aria-selected="false" id="tab-todo" aria-controls="panel-todo">
+              <span class="tab-icon" aria-hidden="true">◫</span>
+              <span>To-Do</span>
+            </a>
+          </li>
+          <li role="none">
+            <a href="#weather" class="nav-tab" role="tab" aria-selected="false" id="tab-weather" aria-controls="panel-weather">
+              <span class="tab-icon" aria-hidden="true">◉</span>
+              <span>Weather</span>
+            </a>
+          </li>
+        </ul>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" aria-pressed="true">
+          <span class="theme-icon" aria-hidden="true">☽</span>
+        </button>
+      </nav>
+    </header>
+
+    <main id="main-content" class="main-content" role="main">
+
+      <!-- PANEL 1: PORTFOLIO -->
+      <section id="panel-home" class="view-panel active" role="tabpanel" aria-labelledby="tab-home">
+
+        <div class="hero-section">
+          <div class="hero-grid">
+            <div class="hero-text">
+              <p class="hero-eyebrow">Thiranex Internship · Capstone Project</p>
+              <h1 class="hero-name">
+                Full-Stack<br />
+                <span class="gradient-text">Engineering</span><br />
+                Portfolio
+              </h1>
+              <p class="hero-bio">
+                A production-grade SPA combining responsive UI, persistent state management,
+                and real-time data telemetry — built as the final capstone of the Thiranex internship program.
+              </p>
+              <div class="hero-actions">
+                <a href="#todo" class="btn btn-primary" data-route="todo">Explore To-Do App</a>
+                <a href="#weather" class="btn btn-ghost" data-route="weather">Live Weather →</a>
+              </div>
+            </div>
+            <div class="hero-visual" aria-hidden="true">
+              <div class="code-window">
+                <div class="code-window-header">
+                  <span class="dot dot-red"></span>
+                  <span class="dot dot-yellow"></span>
+                  <span class="dot dot-green"></span>
+                  <span class="code-window-title">capstone/app.js</span>
+                </div>
+                <pre class="code-block"><code><span class="c-keyword">const</span> <span class="c-fn">router</span> = {
+  routes: {
+    <span class="c-str">'#home'</span>: Portfolio,
+    <span class="c-str">'#todo'</span>: TodoApp,
+    <span class="c-str">'#weather'</span>: Weather
+  },
+  <span class="c-fn">navigate</span>(<span class="c-param">hash</span>) {
+    <span class="c-keyword">const</span> view = <span class="c-keyword">this</span>.routes[hash];
+    view?.mount(<span class="c-str">'#app'</span>);
+  }
+};
+
+window.addEventListener(
+  <span class="c-str">'hashchange'</span>,
+  () => router.navigate(
+    location.hash
+  )
+);</code></pre>
+              </div>
+            </div>
+          </div>
+          <div class="scroll-indicator" aria-hidden="true">
+            <span class="scroll-dot"></span>
+          </div>
+        </div>
+
+        <div class="section-container">
+          <div class="section-header">
+            <span class="section-label">01 — About</span>
+            <h2 class="section-title">Engineering Mindset</h2>
+          </div>
+          <div class="about-grid">
+            <div class="about-card">
+              <div class="about-icon" aria-hidden="true">⚡</div>
+              <h3>Performance First</h3>
+              <p>Every component is designed with lazy loading, minimal DOM repaints, and optimized asset delivery in mind to achieve 100/100 Lighthouse scores.</p>
+            </div>
+            <div class="about-card">
+              <div class="about-icon" aria-hidden="true">♿</div>
+              <h3>Accessibility</h3>
+              <p>Semantic HTML, ARIA roles, keyboard navigation, and sufficient color contrast are non-negotiables — not afterthoughts — in every build.</p>
+            </div>
+            <div class="about-card">
+              <div class="about-icon" aria-hidden="true">🔒</div>
+              <h3>Production Safe</h3>
+              <p>Relative paths, hashed asset filenames, and environment-agnostic routing ensure the app deploys cleanly to Vercel, Netlify, or GitHub Pages.</p>
+            </div>
+            <div class="about-card">
+              <div class="about-icon" aria-hidden="true">🗂️</div>
+              <h3>Modular Architecture</h3>
+              <p>Feature modules (Portfolio, To-Do, Weather) share a single router and event bus. Each module initialises lazily only when its route is first visited.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-container section-dark">
+          <div class="section-header">
+            <span class="section-label">02 — Projects</span>
+            <h2 class="section-title">Internship Tasks</h2>
+          </div>
+          <div class="projects-grid">
+            <article class="project-card" tabindex="0">
+              <div class="project-number" aria-hidden="true">01</div>
+              <div class="project-tag tag-green">Tasks 1 &amp; 2</div>
+              <h3 class="project-title">Responsive Portfolio</h3>
+              <p class="project-desc">Accessible, mobile-first engineering portfolio with semantic markup, ARIA landmarks, skip-links, and a fluid layout grid.</p>
+              <div class="project-stack">
+                <span class="stack-badge">HTML5</span>
+                <span class="stack-badge">CSS Grid</span>
+                <span class="stack-badge">ARIA</span>
+                <span class="stack-badge">Responsive</span>
+              </div>
+              <a href="#home" class="project-link" aria-label="View Portfolio tab">View Tab →</a>
+            </article>
+            <article class="project-card" tabindex="0">
+              <div class="project-number" aria-hidden="true">02</div>
+              <div class="project-tag tag-blue">Task 3</div>
+              <h3 class="project-title">State-Driven To-Do</h3>
+              <p class="project-desc">Persistent task manager with full CRUD, filter views (All / Active / Done), bulk-clear, and localStorage sync — zero server required.</p>
+              <div class="project-stack">
+                <span class="stack-badge">JavaScript</span>
+                <span class="stack-badge">localStorage</span>
+                <span class="stack-badge">State Mgmt</span>
+                <span class="stack-badge">DOM API</span>
+              </div>
+              <a href="#todo" class="project-link" data-route="todo" aria-label="View To-Do tab">View Tab →</a>
+            </article>
+            <article class="project-card" tabindex="0">
+              <div class="project-number" aria-hidden="true">03</div>
+              <div class="project-tag tag-purple">Task 4</div>
+              <h3 class="project-title">Weather Telemetry</h3>
+              <p class="project-desc">Async weather dashboard consuming the Open-Meteo REST API with geolocation, error handling, loading states, and 7-day forecast.</p>
+              <div class="project-stack">
+                <span class="stack-badge">Fetch API</span>
+                <span class="stack-badge">Geolocation</span>
+                <span class="stack-badge">Async/Await</span>
+                <span class="stack-badge">Open-Meteo</span>
+              </div>
+              <a href="#weather" class="project-link" data-route="weather" aria-label="View Weather tab">View Tab →</a>
+            </article>
+          </div>
+        </div>
+
+        <div class="section-container">
+          <div class="section-header">
+            <span class="section-label">03 — Skills</span>
+            <h2 class="section-title">Technical Stack</h2>
+          </div>
+          <div class="skills-grid">
+            <div class="skill-category">
+              <h3 class="skill-category-title">Frontend</h3>
+              <div class="skill-bars">
+                <div class="skill-item">
+                  <div class="skill-info"><span>HTML5 / Semantics</span><span>95%</span></div>
+                  <div class="skill-bar"><div class="skill-fill" style="--w:95%"></div></div>
+                </div>
+                <div class="skill-item">
+                  <div class="skill-info"><span>CSS3 / Animations</span><span>90%</span></div>
+                  <div class="skill-bar"><div class="skill-fill" style="--w:90%"></div></div>
+                </div>
+                <div class="skill-item">
+                  <div class="skill-info"><span>Vanilla JavaScript</span><span>88%</span></div>
+                  <div class="skill-bar"><div class="skill-fill" style="--w:88%"></div></div>
+                </div>
+                <div class="skill-item">
+                  <div class="skill-info"><span>Accessibility (WCAG)</span><span>85%</span></div>
+                  <div class="skill-bar"><div class="skill-fill" style="--w:85%"></div></div>
+                </div>
+              </div>
+            </div>
+            <div class="skill-category">
+              <h3 class="skill-category-title">Engineering</h3>
+              <div class="skill-bars">
+                <div class="skill-item">
+                  <div class="skill-info"><span>Performance Opt.</span><span>82%</span></div>
+                  <div class="skill-bar"><div class="skill-fill" style="--w:82%"></div></div>
+                </div>
+                <div class="skill-item">
+                  <div class="skill-info"><span>REST APIs / Fetch</span><span>87%</span></div>
+                  <div class="skill-bar"><div class="skill-fill" style="--w:87%"></div></div>
+                </div>
+                <div class="skill-item">
+                  <div class="skill-info"><span>Git / Version Control</span><span>80%</span></div>
+                  <div class="skill-bar"><div class="skill-fill" style="--w:80%"></div></div>
+                </div>
+                <div class="skill-item">
+                  <div class="skill-info"><span>Deployment (Vite/CI)</span><span>78%</span></div>
+                  <div class="skill-bar"><div class="skill-fill" style="--w:78%"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-container section-dark">
+          <div class="section-header">
+            <span class="section-label">04 — Contact</span>
+            <h2 class="section-title">Get In Touch</h2>
+          </div>
+          <div class="contact-grid">
+            <div class="contact-info">
+              <p class="contact-desc">Open to full-time roles, freelance projects, and technical collaborations. Let's build something great together.</p>
+              <div class="contact-links">
+                <a href="mailto:intern@thiranex.dev" class="contact-link">
+                  <span aria-hidden="true">✉</span> intern@thiranex.dev
+                </a>
+                <a href="https://github.com" class="contact-link" target="_blank" rel="noopener noreferrer">
+                  <span aria-hidden="true">⌥</span> GitHub
+                </a>
+                <a href="https://linkedin.com" class="contact-link" target="_blank" rel="noopener noreferrer">
+                  <span aria-hidden="true">◎</span> LinkedIn
+                </a>
+              </div>
+            </div>
+            <form class="contact-form" id="contactForm" novalidate aria-label="Contact form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="cf-name">Name</label>
+                  <input class="form-input" type="text" id="cf-name" name="name" placeholder="Your name" autocomplete="name" required aria-required="true" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="cf-email">Email</label>
+                  <input class="form-input" type="email" id="cf-email" name="email" placeholder="you@email.com" autocomplete="email" required aria-required="true" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="cf-msg">Message</label>
+                <textarea class="form-input form-textarea" id="cf-msg" name="message" placeholder="Tell me about your project…" rows="4" required aria-required="true"></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary btn-full">Send Message</button>
+              <div class="form-feedback" id="formFeedback" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- PANEL 2: TO-DO -->
+      <section id="panel-todo" class="view-panel" role="tabpanel" aria-labelledby="tab-todo" aria-hidden="true">
+        <div class="todo-wrapper">
+          <div class="todo-header">
+            <h1 class="todo-title">Task Manager</h1>
+            <p class="todo-subtitle">State-driven · Persistent · Offline-ready</p>
+          </div>
+
+          <form class="todo-form" id="todoForm" aria-label="Add new task">
+            <div class="todo-input-wrapper">
+              <input
+                class="todo-input"
+                type="text"
+                id="todoInput"
+                placeholder="Add a new task…"
+                maxlength="200"
+                autocomplete="off"
+                aria-label="New task description"
+                aria-required="true"
+              />
+              <button type="submit" class="btn btn-primary todo-add-btn" aria-label="Add task">
+                <span aria-hidden="true">+</span> Add
+              </button>
+            </div>
+          </form>
+
+          <div class="todo-controls">
+            <div class="todo-filters" role="group" aria-label="Filter tasks">
+              <button class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
+              <button class="filter-btn" data-filter="active" aria-pressed="false">Active</button>
+              <button class="filter-btn" data-filter="completed" aria-pressed="false">Completed</button>
+            </div>
+            <div class="todo-stats" aria-live="polite" aria-atomic="true">
+              <span id="todoCount">0 tasks remaining</span>
+            </div>
+          </div>
+
+          <ul class="todo-list" id="todoList" aria-label="Task list" aria-live="polite">
+          </ul>
+
+          <div class="todo-empty" id="todoEmpty" aria-hidden="true">
+            <span class="todo-empty-icon" aria-hidden="true">✓</span>
+            <p>No tasks here — you're all caught up!</p>
+          </div>
+
+          <div class="todo-footer" id="todoFooter">
+            <span id="completedCount" aria-live="polite">0 completed</span>
+            <button class="btn-link" id="clearCompleted" aria-label="Clear all completed tasks">Clear completed</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL 3: WEATHER -->
+      <section id="panel-weather" class="view-panel" role="tabpanel" aria-labelledby="tab-weather" aria-hidden="true">
+        <div class="weather-wrapper">
+          <div class="weather-search-bar">
+            <form class="weather-form" id="weatherForm" aria-label="Search for a city">
+              <div class="weather-input-wrapper">
+                <span class="search-icon" aria-hidden="true">⌕</span>
+                <input
+                  class="weather-input"
+                  type="search"
+                  id="weatherInput"
+                  placeholder="Search city…"
+                  autocomplete="off"
+                  aria-label="City name"
+                />
+                <button type="submit" class="btn btn-primary">Search</button>
+              </div>
+            </form>
+            <button class="btn btn-ghost geo-btn" id="geoBtn" aria-label="Use my location">
+              <span aria-hidden="true">◎</span> Use My Location
+            </button>
+          </div>
+
+          <div class="weather-error" id="weatherError" role="alert" aria-live="assertive" hidden></div>
+
+          <div class="weather-loader" id="weatherLoader" aria-label="Loading weather data" aria-live="polite" hidden>
+            <div class="loader-ring" aria-hidden="true"></div>
+            <p>Fetching weather data…</p>
+          </div>
+
+          <div class="weather-dashboard" id="weatherDashboard" hidden>
+            <div class="weather-current-card">
+              <div class="weather-location">
+                <h1 class="weather-city" id="wCity">—</h1>
+                <p class="weather-region" id="wRegion">—</p>
+              </div>
+              <div class="weather-main">
+                <div class="weather-icon-large" id="wIcon" aria-hidden="true">—</div>
+                <div class="weather-temp-block">
+                  <span class="weather-temp" id="wTemp">—</span>
+                  <span class="weather-feels" id="wFeels">Feels like —</span>
+                  <span class="weather-desc" id="wDesc">—</span>
+                </div>
+              </div>
+              <div class="weather-meta-grid">
+                <div class="weather-meta-item">
+                  <span class="meta-label">Humidity</span>
+                  <span class="meta-value" id="wHumidity">—</span>
+                </div>
+                <div class="weather-meta-item">
+                  <span class="meta-label">Wind</span>
+                  <span class="meta-value" id="wWind">—</span>
+                </div>
+                <div class="weather-meta-item">
+                  <span class="meta-label">Visibility</span>
+                  <span class="meta-value" id="wVisibility">—</span>
+                </div>
+                <div class="weather-meta-item">
+                  <span class="meta-label">UV Index</span>
+                  <span class="meta-value" id="wUV">—</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="weather-forecast-section">
+              <h2 class="forecast-title">7-Day Forecast</h2>
+              <div class="forecast-grid" id="forecastGrid" aria-label="7-day forecast"></div>
+            </div>
+
+            <div class="weather-updated" id="wUpdated" aria-live="polite"></div>
+          </div>
+
+          <div class="weather-placeholder" id="weatherPlaceholder">
+            <div class="placeholder-icon" aria-hidden="true">◉</div>
+            <h2>Weather Telemetry</h2>
+            <p>Search for a city or allow location access to see live weather data powered by Open-Meteo.</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="site-footer" role="contentinfo">
+      <div class="footer-inner">
+        <p class="footer-copy">
+          Built with ♥ during the <strong>Thiranex Internship Program</strong> · Capstone Project
+        </p>
+        <p class="footer-tech">Vanilla JS SPA · Vite · Open-Meteo API · localStorage</p>
+      </div>
+    </footer>
+
+    <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+    <script type="module" src="/src/app.js"></script>
+  </body>
+</html>

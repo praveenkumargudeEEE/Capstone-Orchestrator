@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Thiranex Capstone SPA"
+version = "1.0.0"
+id = "artifacts/capstone"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 26117
+
+[services.development]
+run = "pnpm --filter @workspace/capstone run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/capstone", "run", "build" ]
+publicDir = "artifacts/capstone/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "26117"
+BASE_PATH = "/"
